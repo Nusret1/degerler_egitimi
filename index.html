@@ -229,7 +229,7 @@
             {
               tabLabel: '1. Tarlada İmece',
               file: '01_YARDIMLASMA_ANA.mp4',
-              rotY: -68,
+              rotY: -83,
               heading: 'Yardımlaşma ve Dayanışma — Tarlada İmece Hasadı',
               quote: '“Birlik olunca yük hafifler evlat, ellerinize sağlık.”',
               desc: 'Anadolu’da imece geleneği, köy halkının el birliğiyle birbirinin işine koştuğu köklü bir dayanışma kültürüdür. Ortak emekle paylaşılan alın teri, toplumsal bağları güçlendirir ve hiçbir ferdin zorluklar karşısında yalnız kalmamasını sağlar.'
@@ -245,7 +245,7 @@
             {
               tabLabel: '3. Çeşme Başı',
               file: '01_ALT_2_CESME_BASI.mp4',
-              rotY: -72,
+              rotY: -97,
               heading: 'Yardımlaşma ve Dayanışma — Mahalle Çeşmesinde Yardım',
               quote: '“Aman teyzem sen zahmet etme, ben kapına kadar bırakırım.”',
               desc: 'Mahalle kültüründe yaşlıların ve ihtiyaç sahiplerinin yükünü omuzlamak, karşılık beklenmeden yapılan doğal bir insanlık görevidir. Küçük bir nezaket ve yardım davranışı, kuşaklar arası sevgi ve güveni canlı tutar.'
@@ -262,7 +262,7 @@
             {
               tabLabel: '1. Bayram Sabahı',
               file: '02_SAYGI_ANA.mp4',
-              rotY: -95,
+              rotY: -76,
               heading: 'Saygı ve Büyüklere Hürmet — Bayram Sabahı El Öpme',
               quote: '“Bayramınız kutlu olsun dedeciğim, nice mutlu bayramlara.”',
               desc: 'Bayram sabahları büyüklerin elini öpüp hayır duasını almak, aile bağlarını ve kuşaklar arası vefayı yaşatan en değerli geleneklerimizdendir. Büyüklere gösterilen hürmet, geçmişin tecrübesine duyulan minnetin ifadesidir.'
@@ -295,7 +295,7 @@
             {
               tabLabel: '1. Tanrı Misafiri',
               file: '03_MISAFIR_ANA.mp4',
-              rotY: -90,
+              rotY: -25,
               heading: 'Misafirperverlik ve Paylaşma — Tanrı Misafiri',
               quote: '“Buyur kardaşım, Tanrı misafiri başımızın tacıdır, geç içeri ısın.”',
               desc: 'Anadolu kültüründe kapıyı çalan yolcu “Tanrı misafiri” kabul edilir ve bereketiyle geldiğine inanılır. Tanımadığı bir insana bile kapısını ve gönlünü açmak, insan onuruna verilen koşulsuz değerin göstergesidir.'
@@ -361,7 +361,7 @@
             {
               tabLabel: '1. İstiklal Yolu',
               file: '05_VATAN_ANA.mp4',
-              rotY: -112,
+              rotY: -148,
               heading: 'Vatanseverlik ve Fedakârlık — Cephane ve Fedakâr Anadolu Kadını',
               quote: '“Bebem örtüsüz kalsa da dayanır, ama bu cephane ıslanırsa vatan öksüz kalır.”',
               desc: 'Millî Mücadele yıllarında kağnılarla cephane taşıyan Anadolu kadınları, vatan sevgisinin ve fedakârlığın tarihteki en yüce örneklerini sergilemiştir. Bağımsızlık, milletimizin ortak inancı ve eşsiz özverisiyle kazanılmıştır.'
@@ -369,7 +369,7 @@
             {
               tabLabel: '2. Çanakkale Siperi',
               file: '05_ALT_1_CANAKKALE_SIPER.mp4',
-              rotY: -97,
+              rotY: -112,
               heading: 'Vatanseverlik ve Fedakârlık — Çanakkale Ruhu',
               quote: '“Ana, hakkını helal et, vatan toprağı bölünmesin diye nöbetteyiz.”',
               desc: 'Çanakkale siperlerinde son kuru ekmeğini silah arkadaşıyla bölüşen Mehmetçik, vatan sevgisi ile kardeşlik ruhunu aynı yürekte birleştirmiştir. Tarihî mirası anlamak, toplumsal sorumluluk ve vefa bilincimizi güçlendirir.'
@@ -402,7 +402,7 @@
             {
               tabLabel: '2. Seksek ve Topaç',
               file: '06_ALT_1_SEKSEK_TOPA.mp4',
-              rotY: -80,
+              rotY: -61,
               heading: 'Oyun ve Kardeşlik — Düşeni Kaldırmak ve Dostluk',
               quote: '“Oyun kazanılır kaybedilir ama dostluk baki kalır, hadi gel beraber atlayalım.”',
               desc: 'Mahalle sokağındaki seksek ve topaç oyunları; dürüstlüğü, kurallara uymayı ve düşen arkadaşının elinden tutmayı öğreten doğal bir sosyal ortamdır. Rekabetin önüne geçen dostluk, sağlam karakter gelişiminin temelidir.'
@@ -521,7 +521,7 @@
           if (wasPreloadNone) {
             videoEl.preload = 'auto';
           }
-          if (videoEl.readyState > 0) {
+          if (videoEl.readyState > 0 && !videoEl.error) {
             try { videoEl.currentTime = 0; } catch (e) {}
             setVideoLoadingToast(false);
           } else {
@@ -1329,6 +1329,12 @@
               cacheManager.deferUntil = 0;
             }
           });
+          v.addEventListener('error', function () {
+            setVideoLoadingToast(false);
+            if (cacheManager.deferUntil > Date.now()) {
+              cacheManager.deferUntil = 0;
+            }
+          });
         });
 
         initOfflineCacheSystem();
@@ -1340,7 +1346,7 @@
          - Kayıtlı videoları disk-tabanlı Blob URL ile ağ kullanmadan 0 ms'de oynatır
          - Aktif ağ videosu oynarken Wi-Fi çakışmasını önlemek için otomatik yol verir
          ===================================================================== */
-      var VIDEO_CACHE_NAME = 'cinaralti-vr-videos-v2';
+      var VIDEO_CACHE_NAME = 'cinaralti-vr-videos-v3';
       var LEGACY_CACHE_NAME = 'cinaralti-vr-v1';
 
       function buildDefaultVideoPriority() {
@@ -1475,6 +1481,21 @@
               applyPreferredVideoSource(vidLoop, fileName);
             }
           }
+
+          // Aktif video hata durumundaysa önbellek indirmesi biter bitmez Blob kaynağından kurtar
+          var activeVid = null;
+          if (appState.mode === 'scene') {
+            activeVid = document.getElementById('vid-scene');
+          } else if (appState.mode === 'hub') {
+            var sphereIntroEl = document.getElementById('sphere-intro');
+            activeVid = (sphereIntroEl && sphereIntroEl.getAttribute('visible') === true)
+              ? document.getElementById('vid-intro')
+              : document.getElementById('vid-loop');
+          }
+          if (activeVid && activeVid.error && activeVid.getAttribute('data-file') === fileName) {
+            applyPreferredVideoSource(activeVid, fileName);
+            activeVid.play().catch(function () {});
+          }
           return true;
         } catch (e) {
           return false;
@@ -1498,6 +1519,9 @@
 
       function pauseBackgroundCacheForActiveVideo(activeFile) {
         if (!cacheManager.supported || !activeFile) return;
+        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.hostname === '[::1]') {
+          return;
+        }
         // Oynatılacak video zaten gözlük hafızasındaysa (Blob) internet kullanmaz; arka plan kaydını durdurmaya gerek yok
         if (cacheManager.blobUrls[activeFile]) return;
 
@@ -1529,7 +1553,7 @@
         }
         if (!activeVid) return false;
         if (activeVid.getAttribute('data-src-kind') === 'blob') return false;
-        if (activeVid.paused || activeVid.ended) return false;
+        if (activeVid.paused || activeVid.ended || activeVid.error || activeVid.networkState === 3) return false;
 
         // Ağdan oynayan video henüz yeterli tampon (en az 12 sn veya sonuna kadar) doldurmadıysa bekle
         try {

@@ -5,8 +5,8 @@
    Cache Storage -> disk-tabanlı Blob URL üzerinden sıfır gecikmeyle yapılır.
    ===================================================================== */
 
-const SHELL_CACHE_NAME = 'cinaralti-vr-shell-v2';
-const VIDEO_CACHE_NAME = 'cinaralti-vr-videos-v2';
+const SHELL_CACHE_NAME = 'cinaralti-vr-shell-v3';
+const VIDEO_CACHE_NAME = 'cinaralti-vr-videos-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
